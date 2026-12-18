@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DenAi — AI асистент на български с проверени източници</title>
+  <meta name="description" content="DenAi е безплатен AI асистент на български език. С включен режим „Проверени източници“ търси в Уикипедия, отговаря по намерените факти и показва линковете под отговора.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="DenAi — AI асистент с проверени източници">
+  <meta property="og:description" content="Задай въпрос на български и получи подреден отговор с линкове към проверените източници.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="bg_BG">
+  <!-- Тук ще поставиш meta тага за потвърждение от Google Search Console (Стъпка 4) -->
+  <style>
+    :root {
+      --bg: #0f1217;
+      --surface: #161b23;
+      --border: #262e3a;
+      --text: #edf1f7;
+      --muted: #9aa5b5;
+      --accent: #4b8df8;
+      --accent-hover: #3b7be6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+      flex: 1;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 72px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: clamp(1.08rem, 2.6vw, 1.3rem);
+      color: var(--text);
+      opacity: 0.92;
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      max-width: 580px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .cta {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 10px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .cta:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .note {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .about {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .about h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .about p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .about p + p {
+      margin-top: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 520px) {
+      header {
+        margin-bottom: 48px;
+      }
+      .cta {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="./">DenAi</a>
+      <a class="nav-link" href="https://denai.onrender.com">Вход</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>DenAi</h1>
+        <p class="subtitle">AI асистент на български с проверени източници</p>
+        <p class="lead">
+          Задаваш въпрос и получаваш кратък, подреден отговор. Когато режимът „Проверени източници“ е включен, DenAi търси в българската и английската Уикипедия, отговаря по намерените факти и поставя линковете директно под отговора.
+        </p>
+        <a class="cta" href="https://denai.onrender.com">Започни разговор с DenAi</a>
+        <p class="note">
+          При неактивност безплатният сървър заспива — първото отваряне може да отнеме около минута.
+        </p>
+      </section>
+
+      <section class="features" aria-label="Възможности">
+        <article class="card">
+          <h2>Проверени източници</h2>
+          <p>Търси в bg.wikipedia.org и en.wikipedia.org и показва точните линкове под отговора, за да провериш информацията сам.</p>
+        </article>
+        <article class="card">
+          <h2>Запазена история</h2>
+          <p>Влизаш с имейл и парола или с Google акаунт, а разговорите ти се пазят между компютър и телефон.</p>
+        </article>
+        <article class="card">
+          <h2>Справедлив лимит</h2>
+          <p>Всеки акаунт има собствен дневен лимит на въпроси, за да може услугата да остава безплатна за повече хора.</p>
+        </article>
+      </section>
+
+      <section class="about">
+        <h2>Как работи DenAi</h2>
+        <p>
+          DenAi е уеб асистент, създаден да дава ясни отговори на български език, без да разчита единствено на заучената памет на езиковия модел. Когато опцията за проверка е активна, системата първо намира релевантни статии и формира отговора си върху тях.
+        </p>
+        <p>
+          Достъпът става през линк след регистрация, а интерфейсът е съобразен и с компютър, и с телефон.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    © 2026 DenAi · Отговорите са генерирани от AI и може да съдържат грешки — проверявайте посочените източници.
+  </footer>
+</body>
+</html>
